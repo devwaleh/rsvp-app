@@ -82,7 +82,7 @@ No /src directory — the Laravel app lives in the project root.
 
 Clone the repo:
 
-git clone https://github.com/YOUR_USERNAME/event-rsvp-saas.git
+git clone https://github.com/YOUR_USERNAME/rsvp-app.git
 cd rsvp-app
 
 
