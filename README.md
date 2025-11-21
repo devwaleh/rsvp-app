@@ -1,59 +1,212 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+🎉 Event RSVP SaaS — Open-Source Event Management (Laravel 12)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A clean, lightweight, open-source Event Management & RSVP SaaS built with Laravel 12.
+Create events, publish public pages, collect RSVPs, and manage attendees — all self-hosted and open-source.
 
-## About Laravel
+Perfect for:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+School clubs
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Campus communities
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+NGOs & student groups
 
-## Learning Laravel
+Events & meetups
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Mini SaaS builders
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+🚀 Features
+For Organizers
 
-## Laravel Sponsors
+Create & manage events
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Public event pages (shareable links)
 
-### Premium Partners
+RSVP deadlines
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Capacity limits
 
-## Contributing
+RSVP list with pagination
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Guest check-in system
 
-## Code of Conduct
+Full CRUD for events
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Breeze authentication
 
-## Security Vulnerabilities
+For Guests
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Public event page via /e/{slug}
 
-## License
+Simple RSVP form
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Duplicate-protection (email + event)
+
+Mobile responsive
+
+Status messages
+
+Tech Stack
+
+Laravel 12
+
+PHP 8.2+
+
+MySQL / PostgreSQL
+
+TailwindCSS + Blade
+
+Breeze Authentication
+
+📁 Project Structure
+
+This is a standard Laravel project:
+
+project-root/
+│
+├── app/
+├── bootstrap/
+├── config/
+├── database/
+├── public/
+├── resources/
+├── routes/
+├── storage/
+├── tests/
+└── README.md
+
+
+No /src directory — the Laravel app lives in the project root.
+
+🛠️ Installation
+
+Clone the repo:
+
+git clone https://github.com/YOUR_USERNAME/event-rsvp-saas.git
+cd rsvp-app
+
+
+Install backend dependencies:
+
+composer install
+
+
+Install frontend dependencies:
+
+npm install && npm run build
+
+
+Copy .env:
+
+cp .env.example .env
+
+
+Generate key:
+
+php artisan key:generate
+
+
+Run migrations:
+
+php artisan migrate
+
+
+Start dev server:
+
+composer run dev
+
+
+Visit:
+
+http://localhost:8000
+
+🔑 Authentication & Access
+
+This project uses Laravel Breeze.
+
+Only authenticated users can create/manage events.
+
+Guests can view events + RSVP publicly.
+
+Events belong to a user and are restricted via authorization.
+
+🔗 Route Overview
+Organizer Routes (Auth Required)
+Route	Method	Purpose
+/dashboard	GET	Overview of events
+/events	GET	List events
+/events/create	GET	Event form
+/events	POST	Create event
+/events/{id}/edit	GET	Edit event
+/events/{id}	PUT	Update event
+/events/{id}	DELETE	Delete event
+/events/{id}/rsvps	GET	View RSVPs
+/rsvps/{id}/check-in	PATCH	Toggle attendee check-in
+Public Routes
+Route	Method	Purpose
+/e/{slug}	GET	Public event page
+/e/{slug}/rsvp	POST	Submit RSVP
+📦 Database Schema
+Events Table
+Column	Type	Description
+title	string	Event name
+slug	string	Unique slug for public URL
+start_at	datetime	Start time
+end_at	datetime	Optional
+capacity	integer	Optional
+location	string	Optional
+rsvp_deadline	datetime	Optional
+is_public	boolean	Visibility
+RSVPs Table
+Column	Type	Description
+name	string	Guest name
+email	string	Unique per event
+phone	string	Optional
+status	string	pending/confirmed/cancelled
+checked_in	boolean	Attendance
+🎨 Included Views
+
+Organizer:
+
+Dashboard
+
+Event index
+
+Event create
+
+Event edit
+
+RSVP list
+
+Guest:
+
+Public event page
+
+RSVP submission page
+
+🧭 Roadmap
+
+Future features you may add:
+
+QR codes for event page
+
+Export RSVPs to CSV
+
+Event banner uploads
+
+Email notifications for RSVPs
+
+Calendar integration
+
+Multiple organizers / teams
+
+Stripe billing for SaaS mode
+
+🤝 Contributing
+
+PRs are welcome!
+Open an issue if you want to suggest improvements.
+
+📜 License
+
+This project is open-source under the MIT License.
